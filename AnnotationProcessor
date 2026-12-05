@@ -1,0 +1,21 @@
+import java.lang.reflect.Method;
+
+public class AnnotationProcessor {
+
+    public static void processMethod(Class<?> clazz, String methodName)
+            throws Exception {
+
+        Method method = clazz.getDeclaredMethod(methodName);
+
+        MyAnnotation annotation =
+                method.getAnnotation(MyAnnotation.class);
+
+        if (annotation != null) {
+            System.out.println("Method: " + method.getName());
+            System.out.println("Annotation value: " + annotation.value());
+        } else {
+            System.out.println("Method " + method.getName()
+                    + " has no annotation.");
+        }
+    }
+}
