@@ -4,4 +4,8 @@ public class Test {
     public void testMethod() {
         System.out.println("Executing testMethod.");
     }
+
+    public void methodWithoutAnnotation() {
+        System.out.println("Method without annotation.");
+    }
 }
