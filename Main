@@ -1,22 +1,35 @@
-import java.lang.reflect.Method;
-
 public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        Method method = Test.class.getDeclaredMethod("testMethod");
+        System.out.println("=== MyAnnotation ===");
 
-        MyAnnotation annotation = method.getAnnotation(MyAnnotation.class);
+        AnnotationProcessor.processMethod(Test.class, "testMethod");
 
-        if (annotation != null) {
-            System.out.println("Method: " + method.getName());
-            System.out.println("Annotation value: " + annotation.value());
-        }
+        AnnotationProcessor.processMethod(
+                Test.class, "methodWithoutAnnotation"
+        );
 
         Test test = new Test();
         test.testMethod();
 
+        System.out.println();
+
+        System.out.println("=== Deprecated ===");
+
         Example example = new Example();
         example.oldMethod();
+
+        System.out.println();
+
+        System.out.println("=== Version ===");
+
+        Software software = new Software();
+
+        software.featureOne();
+        software.featureTwo();
+        software.featureThree();
+
+        VersionChecker.checkVersions(Software.class);
     }
 }
