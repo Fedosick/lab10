@@ -1,0 +1,22 @@
+import java.lang.reflect.Method;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        Method method = Test.class.getDeclaredMethod("testMethod");
+
+        MyAnnotation annotation = method.getAnnotation(MyAnnotation.class);
+
+        if (annotation != null) {
+            System.out.println("Method: " + method.getName());
+            System.out.println("Annotation value: " + annotation.value());
+        }
+
+        Test test = new Test();
+        test.testMethod();
+
+        Example example = new Example();
+        example.oldMethod();
+    }
+}
