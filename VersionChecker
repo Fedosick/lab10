@@ -1,0 +1,34 @@
+import java.lang.reflect.Method;
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class VersionChecker {
+
+    public static void checkVersions(Class<?> clazz) {
+
+        Method[] methods = clazz.getDeclaredMethods();
+
+        Arrays.sort(methods, Comparator.comparing(Method::getName));
+
+        int count = 0;
+
+        for (Method method : methods) {
+
+            Version version = method.getAnnotation(Version.class);
+
+            if (version != null) {
+
+                System.out.println(
+                        "Method: " + method.getName()
+                        + ", Version: " + version.number()
+                        + ", Author: " + version.author()
+                );
+
+            } else {
+                count++;
+            }
+        }
+
+        System.out.println("Methods without @Version: " + count);
+    }
+}
